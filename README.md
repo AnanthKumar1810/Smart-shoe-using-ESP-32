@@ -1,5 +1,11 @@
 # Smart Shoe Development using ESP32 and Blynk
 
+## Review the project
+
+**Review how steps and wear are tracked.** Start with the wiring and sketch. On the configured bench, compare step increments while walking with the wear state reported when the shoe is removed.
+
+[Wiring](Circuit%20diagram/) · [ESP32 sketch](smart_shoe.ino)
+
 An IoT-based Smart Shoe project developed using **ESP32**, **MPU6050 Accelerometer/Gyroscope**, **Force Sensitive Resistor (FSR)**, and **Blynk IoT Cloud**.
 
 The system detects walking activity using the MPU6050, calculates the step count and estimated calories burned, and uses an FSR to detect whether the shoe is being worn.
