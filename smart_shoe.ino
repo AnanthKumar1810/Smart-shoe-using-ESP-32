@@ -28,8 +28,8 @@
 #include <Wire.h>
 #include <WiFi.h>
 #include <WiFiClient.h>
-#include <BlynkSimpleEsp32.h>
 #include "secrets.h"
+#include <BlynkSimpleEsp32.h>
 
 BlynkTimer timer;
 
@@ -76,9 +76,15 @@ bool readMPU6050() {
     return false;
   }
 
-  AcX = (Wire.read() << 8) | Wire.read();
-  AcY = (Wire.read() << 8) | Wire.read();
-  AcZ = (Wire.read() << 8) | Wire.read();
+  // Consume the high byte before the low byte on every compiler.
+  auto readAxis = []() -> int16_t {
+    const uint16_t high = Wire.read();
+    const uint16_t low = Wire.read();
+    return static_cast<int16_t>((high << 8) | low);
+  };
+  AcX = readAxis();
+  AcY = readAxis();
+  AcZ = readAxis();
 
   // Temperature and gyro registers are read and discarded.
   Wire.read();
@@ -194,6 +200,7 @@ void loop() {
     detectStep();
     printSensorData();
   } else {
+    previousAccelerationMagnitude = 0.0f;
     Serial.println("Error: MPU6050 not responding.");
   }
 
