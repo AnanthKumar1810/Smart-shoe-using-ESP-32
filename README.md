@@ -205,8 +205,7 @@ Use the included `secrets.h.example` file as a template.
 ```text
 smart-shoe-esp32-blynk/
 │
-├── src/
-│   └── smart_shoe.ino
+├── smart_shoe.ino
 │
 ├── docs/
 │   └── wiring.md
@@ -222,7 +221,7 @@ smart-shoe-esp32-blynk/
 1. Install Arduino IDE.
 2. Install the ESP32 board package.
 3. Install the Blynk library.
-4. Open `src/smart_shoe.ino`.
+4. Open `smart_shoe.ino`.
 5. Create `secrets.h` using `secrets.h.example`.
 6. Enter your Blynk and Wi-Fi credentials.
 7. Connect the ESP32 to the computer.
